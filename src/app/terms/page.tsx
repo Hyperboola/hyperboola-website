@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowLeft, FileText } from 'lucide-react'
 
 export default function Terms() {
   const lastUpdated = 'April 10, 2026'
@@ -13,37 +12,24 @@ export default function Terms() {
   return (
     <>
       {/* Hero */}
-      <section className="pt-32 pb-12 relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-30" />
-        
-        <div className="relative max-w-4xl mx-auto px-6">
-          <Link 
-            href="/"
-            className="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors mb-8"
-          >
-            <ArrowLeft size={16} />
-            Back to Home
-          </Link>
+      <section className="pt-10 md:pt-16 pb-12">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8">
           
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-cyan/20 to-accent-purple/20 
-                            flex items-center justify-center">
-              <FileText size={24} className="text-accent-cyan" />
-            </div>
-            <h1 className="font-display font-bold text-4xl md:text-5xl">
+          <div className="mb-6">
+            <h1 className="font-semibold text-[clamp(2.5rem,6vw,4rem)] leading-none tracking-[-0.03em]">
               Terms of Service
             </h1>
           </div>
           
-          <p className="text-white/50">
+          <p className="text-dim">
             Last updated: {lastUpdated}
           </p>
         </div>
       </section>
 
       {/* Content */}
-      <section className="pb-32 relative">
-        <div className="max-w-4xl mx-auto px-6">
+      <section className="pb-28">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8">
           <div className="prose prose-invert prose-lg max-w-none">
             
             {/* Intro */}
@@ -60,7 +46,7 @@ export default function Terms() {
               
               {/* 1. Definitions */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   1. Definitions
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -74,7 +60,7 @@ export default function Terms() {
 
               {/* 2. Use of the Service */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   2. Use of the Service
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -95,7 +81,7 @@ export default function Terms() {
 
               {/* 3. Intellectual Property */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   3. Intellectual Property
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -119,7 +105,7 @@ export default function Terms() {
 
               {/* 4. In-App Purchases */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   4. In-App Purchases
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -135,10 +121,10 @@ export default function Terms() {
                   <p>
                     For refund requests, please refer to{' '}
                     <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer" 
-                       className="text-accent-cyan hover:underline">Google Play</a>
+                       className="link">Google Play</a>
                     {' '}or{' '}
                     <a href="https://support.apple.com/en-us/HT204084" target="_blank" rel="noopener noreferrer" 
-                       className="text-accent-cyan hover:underline">Apple</a>
+                       className="link">Apple</a>
                     {' '}refund policies.
                   </p>
                 </div>
@@ -146,7 +132,7 @@ export default function Terms() {
 
               {/* 5. Advertising */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   5. Advertising
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -161,14 +147,14 @@ export default function Terms() {
                   </ul>
                   <p>
                     For more details, please see our{' '}
-                    <Link href="/privacy" className="text-accent-cyan hover:underline">Privacy Policy</Link>.
+                    <Link href="/privacy" className="link">Privacy Policy</Link>.
                   </p>
                 </div>
               </div>
 
               {/* 6. Availability */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   6. Service Availability
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -186,7 +172,7 @@ export default function Terms() {
 
               {/* 7. Disclaimer of Warranties */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   7. Disclaimer of Warranties
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -205,7 +191,7 @@ export default function Terms() {
 
               {/* 8. Limitation of Liability */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   8. Limitation of Liability
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -224,7 +210,7 @@ export default function Terms() {
 
               {/* 9. Governing Law */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   9. Governing Law
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -242,7 +228,7 @@ export default function Terms() {
 
               {/* 10. Changes */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   10. Changes to These Terms
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -259,7 +245,7 @@ export default function Terms() {
 
               {/* 11. Contact */}
               <div className="pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   11. Contact Us
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -274,13 +260,13 @@ export default function Terms() {
                       </li>
                       <li>
                         <strong className="text-white/80">Email:</strong>{' '}
-                        <a href={`mailto:${contactEmail}`} className="text-accent-cyan hover:underline">
+                        <a href={`mailto:${contactEmail}`} className="link">
                           {contactEmail}
                         </a>
                       </li>
                       <li>
                         <strong className="text-white/80">Website:</strong>{' '}
-                        <a href={websiteUrl} className="text-accent-cyan hover:underline">
+                        <a href={websiteUrl} className="link">
                           {websiteUrl}
                         </a>
                       </li>

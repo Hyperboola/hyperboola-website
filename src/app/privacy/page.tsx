@@ -1,7 +1,5 @@
 'use client'
 
-import Link from 'next/link'
-import { ArrowLeft, Shield } from 'lucide-react'
 
 export default function Privacy() {
   const lastUpdated = 'March 17, 2026'
@@ -13,37 +11,24 @@ export default function Privacy() {
   return (
     <>
       {/* Hero */}
-      <section className="pt-32 pb-12 relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-30" />
-        
-        <div className="relative max-w-4xl mx-auto px-6">
-          <Link 
-            href="/"
-            className="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors mb-8"
-          >
-            <ArrowLeft size={16} />
-            Back to Home
-          </Link>
+      <section className="pt-10 md:pt-16 pb-12">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8">
           
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-cyan/20 to-accent-purple/20 
-                            flex items-center justify-center">
-              <Shield size={24} className="text-accent-cyan" />
-            </div>
-            <h1 className="font-display font-bold text-4xl md:text-5xl">
+          <div className="mb-6">
+            <h1 className="font-semibold text-[clamp(2.5rem,6vw,4rem)] leading-none tracking-[-0.03em]">
               Privacy Policy
             </h1>
           </div>
           
-          <p className="text-white/50">
+          <p className="text-dim">
             Last updated: {lastUpdated}
           </p>
         </div>
       </section>
 
       {/* Content */}
-      <section className="pb-32 relative">
-        <div className="max-w-4xl mx-auto px-6">
+      <section className="pb-28">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8">
           <div className="prose prose-invert prose-lg max-w-none">
             
             {/* Intro */}
@@ -60,7 +45,7 @@ export default function Privacy() {
               
               {/* 1. Information We Collect */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   1. Information We Collect
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -83,7 +68,7 @@ export default function Privacy() {
 
               {/* 2. How We Use Information */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   2. How We Use Information
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -101,7 +86,7 @@ export default function Privacy() {
 
               {/* 3. Advertising (AdMob) */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   3. Advertising
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -127,14 +112,14 @@ export default function Privacy() {
                   <p className="mt-4">
                     For more information on how Google uses data:{' '}
                     <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" 
-                       className="text-accent-cyan hover:underline">Google Privacy Policy</a>
+                       className="link">Google Privacy Policy</a>
                   </p>
                 </div>
               </div>
 
               {/* 4. In-App Purchases */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   4. In-App Purchases
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -153,17 +138,17 @@ export default function Privacy() {
                   <p className="mt-4">
                     For information about purchases and refunds:{' '}
                     <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer" 
-                       className="text-accent-cyan hover:underline">Google Play Support</a>
+                       className="link">Google Play Support</a>
                     {' | '}
                     <a href="https://support.apple.com/en-us/HT204084" target="_blank" rel="noopener noreferrer" 
-                       className="text-accent-cyan hover:underline">Apple Support</a>
+                       className="link">Apple Support</a>
                   </p>
                 </div>
               </div>
 
               {/* 5. Third-Party Services */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   5. Third-Party Services
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -209,7 +194,7 @@ export default function Privacy() {
 
               {/* 6. Children's Privacy */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   6. Children&apos;s Privacy
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -236,7 +221,7 @@ export default function Privacy() {
 
               {/* 7. Data Retention */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   7. Data Retention
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -253,7 +238,7 @@ export default function Privacy() {
 
               {/* 8. Data Security */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   8. Data Security
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -274,7 +259,7 @@ export default function Privacy() {
 
               {/* 9. Your Rights */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   9. Your Rights
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -295,7 +280,7 @@ export default function Privacy() {
 
               {/* 10. Changes */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   10. Changes to This Privacy Policy
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -312,7 +297,7 @@ export default function Privacy() {
 
               {/* 11. Contact Us */}
               <div className="pb-8">
-                <h2 className="font-display font-semibold text-2xl text-white mb-4">
+                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
                   11. Contact Us
                 </h2>
                 <div className="text-white/60 space-y-4">
@@ -327,13 +312,13 @@ export default function Privacy() {
                       </li>
                       <li>
                         <strong className="text-white/80">Email:</strong>{' '}
-                        <a href={`mailto:${contactEmail}`} className="text-accent-cyan hover:underline">
+                        <a href={`mailto:${contactEmail}`} className="link">
                           {contactEmail}
                         </a>
                       </li>
                       <li>
                         <strong className="text-white/80">Website:</strong>{' '}
-                        <a href={websiteUrl} className="text-accent-cyan hover:underline">
+                        <a href={websiteUrl} className="link">
                           {websiteUrl}
                         </a>
                       </li>

@@ -1,0 +1,230 @@
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import { Github, Instagram } from 'lucide-react'
+import { SITE } from '@/lib/site'
+
+export const metadata: Metadata = {
+  title: 'Aperidata',
+  description:
+    'A Python pipeline that turns one official ISTAT statistic a day into an Instagram carousel and an animated video, with data-quality checks and no AI in the loop.',
+  alternates: { canonical: '/aperidata' },
+}
+
+const steps = [
+  {
+    title: 'Pick',
+    text: 'Reads a weekly calendar of themes, finds the ISTAT datasets for the day’s topic and takes the most recent one not used yet.',
+  },
+  {
+    title: 'Select the series',
+    text: 'Chooses the right series inside the dataset (the total, the indicator, the full territory) with explicit rules.',
+  },
+  {
+    title: 'Download and check',
+    text: 'Fetches the data from ISTAT’s SDMX REST API with rate limiting, retries and an on-disk Parquet cache, then validates it.',
+  },
+  {
+    title: 'Compute the story',
+    text: 'Calculates every number (latest value, changes, peaks, averages) in code and composes cover, chart and closing slide from templates.',
+  },
+  {
+    title: 'Render',
+    text: 'Draws the slides in HTML/CSS with Chromium (4:5 and 9:16 JPEGs) and builds a 12-second MP4 where the chart is drawn period by period.',
+  },
+  {
+    title: 'Review',
+    text: 'A local review tool lets me edit texts, switch chart or series and approve each post before anything is published.',
+  },
+]
+
+const choices = [
+  {
+    title: 'No AI, on purpose',
+    text: 'A post about data is only worth something if it’s true. Numbers come from the code and texts from templates, so nothing can be hallucinated. The review tool also rejects any number not present in the data.',
+  },
+  {
+    title: 'Respect for the API',
+    text: 'ISTAT accepts few requests a minute. The client waits between calls, caches everything on disk and remembers for weeks what it has learned about each dataset.',
+  },
+  {
+    title: 'A person decides',
+    text: 'The code prepares, a person approves. A post can’t be approved if units are missing, if ISTAT codes appear in the text or if numbers aren’t in the data.',
+  },
+]
+
+const checks = [
+  ['A part passed off as the whole', 'Residual items are discarded and every chosen part is declared in the title.'],
+  ['A ranking with a missing area', 'Only complete breakdowns of Italy are accepted, and they are checked against the national figure.'],
+  ['An index number with no meaning to readers', 'The post tells the change, not the level.'],
+  ['Near-flat series told as percentages ("+0.0%")', 'It reports the difference in absolute value, and says so.'],
+  ['Stale data', 'Every frequency has its own freshness threshold.'],
+]
+
+const stack = ['Python', 'SDMX REST API', 'Parquet', 'Jinja2', 'Playwright / Chromium', 'ffmpeg', 'pytest', 'Git / GitHub']
+
+const h2 = 'text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.025em]'
+
+export default function AperidataPage() {
+  return (
+    <>
+      <section className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-8 md:pt-16">
+        <div className="flex items-center gap-5">
+          <Image src="/aperidata/logo.png" alt="" width={64} height={64} className="rounded-2xl" priority />
+          <h1 className="text-[clamp(2.75rem,7vw,4.5rem)] font-semibold leading-none tracking-[-0.035em]">Aperidata</h1>
+        </div>
+        <p className="mt-8 max-w-[52ch] text-[21px] leading-[1.5] text-haze">
+          One official ISTAT statistic a day, turned into an Instagram carousel, vertical slides and an animated video.
+          Every number is computed from the data: nothing is invented.
+        </p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <a href={SITE.aperidataInstagram} target="_blank" rel="noopener noreferrer" className="btn-outline">
+            <Instagram size={18} aria-hidden="true" /> Follow @aperidata
+          </a>
+          <a href={SITE.aperidataRepo} target="_blank" rel="noopener noreferrer" className="btn-outline">
+            <Github size={18} aria-hidden="true" /> Source code
+          </a>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+        <h2 className={h2}>What it produces</h2>
+        <div className="mt-8 grid items-start gap-8 md:grid-cols-3">
+          <div className="space-y-8 md:col-span-2">
+            <figure>
+              <Image
+                src="/aperidata/esempio-serie.jpg"
+                alt="Cover, chart and closing slide of an inflation post generated from ISTAT data"
+                width={1640}
+                height={675}
+                sizes="(min-width: 1152px) 720px, (min-width: 768px) 64vw, 100vw"
+                className="h-auto w-full rounded-2xl"
+              />
+              <figcaption className="mt-3 text-[15px] text-dim">
+                Three slides of a post generated by the code from ISTAT inflation data.
+              </figcaption>
+            </figure>
+            <figure>
+              <Image
+                src="/aperidata/esempio-confronto.jpg"
+                alt="Example of a comparison between Italian areas"
+                width={1640}
+                height={675}
+                sizes="(min-width: 1152px) 720px, (min-width: 768px) 64vw, 100vw"
+                className="h-auto w-full rounded-2xl"
+              />
+              <figcaption className="mt-3 text-[15px] text-dim">A comparison between areas.</figcaption>
+            </figure>
+          </div>
+          <figure>
+            <video
+              src="/aperidata/esempio-video.mp4"
+              controls
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="w-full rounded-2xl bg-black"
+            />
+            <figcaption className="mt-3 text-[15px] text-dim">The animated video (12 s, 9:16).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+          <h2 className={h2}>How the pipeline works</h2>
+          <p className="mt-3 text-[17px] text-haze">From a calendar entry to an approved post, in six steps.</p>
+          <ol className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
+            {steps.map((s, i) => (
+              <li key={s.title} className="grid grid-cols-[2.5rem,1fr] gap-2 border-t border-line pt-5">
+                <span className="text-[19px] font-semibold tabular-nums text-lilac">{i + 1}</span>
+                <div>
+                  <h3 className="text-[19px] font-semibold">{s.title}</h3>
+                  <p className="mt-1.5 text-[16px] text-haze">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+          <h2 className={h2}>Design choices</h2>
+          <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
+            {choices.map((c) => (
+              <div key={c.title}>
+                <h3 className="text-[19px] font-semibold">{c.title}</h3>
+                <p className="mt-2 text-[16px] text-haze">{c.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="mt-20 text-[21px] font-semibold">Data-quality rules born from real mistakes</h3>
+          <table className="mt-6 w-full border-y border-line text-left text-[16px]">
+            <thead className="hidden md:table-header-group">
+              <tr className="border-b border-line">
+                <th scope="col" className="w-1/2 py-3 pr-6 font-normal text-dim">
+                  The risk
+                </th>
+                <th scope="col" className="py-3 font-normal text-dim">
+                  What the code does
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {checks.map(([risk, fix]) => (
+                <tr key={risk} className="block py-3 md:table-row md:py-0">
+                  <td className="block text-ink md:table-cell md:py-4 md:pr-6">{risk}</td>
+                  <td className="block pt-1 text-haze md:table-cell md:py-4">{fix}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-4 text-[15px] text-dim">
+            Each rule exists because a wrong post was actually generated, and each has a test.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 sm:px-8 md:grid-cols-2 md:gap-16">
+          <div>
+            <h2 className={h2}>An interesting bug</h2>
+            <p className="mt-5 text-[17px] text-haze">
+              A video came out frozen after a &quot;Save and regenerate&quot;. The MP4 had two{' '}
+              <code className="rounded bg-white/5 px-1.5 py-0.5 text-[15px] text-ink">moov</code> blocks: two close
+              requests to the review tool were writing the same file at once. The fix has three parts: write to a
+              temporary file and replace it atomically, run one regeneration at a time, and disable the button while it
+              runs. A test reproduces the failure with two processes.
+            </p>
+          </div>
+          <div>
+            <h2 className={h2}>Stack</h2>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {stack.map((t) => (
+                <li key={t} className="rounded-full border border-line px-3 py-1 text-[15px] text-ink">
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-10 text-[19px] font-semibold">Known limits</h3>
+            <p className="mt-2 text-[17px] text-haze">
+              ISTAT’s API sometimes doesn’t answer, so the first exploration is slow. Texts are template-based and
+              refined in review. Publishing on Instagram is manual.
+            </p>
+          </div>
+        </div>
+        <div className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+          <a href={SITE.aperidataRepo} target="_blank" rel="noopener noreferrer" className="link text-[17px]">
+            Read the full README on GitHub
+          </a>
+          <p className="mt-4 text-[14px] text-dim">
+            Code under MIT license. Data: ISTAT, CC BY 4.0. The name and logo &quot;aperidata&quot; are not covered by the
+            code license.
+          </p>
+        </div>
+      </section>
+    </>
+  )
+}

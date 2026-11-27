@@ -1,110 +1,84 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
 import HyperboolaLogo from '@/components/HyperboolaLogo'
-import { SITE } from '@/lib/site'
+import AppStoreButton from '@/components/AppStoreButton'
 
 const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/data', label: 'Aperidata' },
-  { href: '/products', label: 'OOrbit' },
+  { href: '/oorbit', label: 'OOrbit' },
+  { href: '/aperidata', label: 'Aperidata' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [open, setOpen] = useState(false)
   const pathname = usePathname()
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+    setOpen(false)
+  }, [pathname])
 
   return (
-    <header
-      className={`fixed z-50 transition-all duration-500 ${
-        isScrolled 
-          ? 'top-3 left-3 right-3 bg-neo-dark/95 backdrop-blur-xl border border-white/10 py-3 rounded-2xl shadow-lg shadow-black/20' 
-          : 'top-0 left-0 right-0 py-5 bg-transparent'
-      }`}
-    >
-      <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link href="/" className="group">
-          <HyperboolaLogo size="sm" />
+    <header className="relative z-40">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-8">
+        <Link href="/" aria-label="Hyperboola, home">
+          <HyperboolaLogo />
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`relative font-medium transition-colors duration-300 ${
-                pathname === link.href
-                  ? 'text-accent-cyan'
-                  : 'text-white/70 hover:text-white'
-              }`}
-            >
-              {link.label}
-              {pathname === link.href && (
-                <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-accent-cyan to-accent-purple" />
-              )}
-            </Link>
-          ))}
-        </div>
-
-        <div className="hidden md:block">
-          <a
-            href={SITE.cv}
-            className="px-5 py-2.5 rounded-full border border-white/15 hover:border-white/30 font-medium text-sm transition-colors"
-          >
-            Download CV
-          </a>
-        </div>
+        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => {
+            const active = pathname === link.href
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                className={`text-[15px] font-medium transition-colors ${
+                  active ? 'text-ink underline decoration-lilac decoration-2 underline-offset-[10px]' : 'text-haze hover:text-ink'
+                }`}
+              >
+                {link.label}
+              </Link>
+            )
+          })}
+          <AppStoreButton size="sm" label="Get OOrbit" />
+        </nav>
 
         <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden p-2 text-white/80 hover:text-white transition-colors"
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className="-mr-2 px-2 py-2 text-[15px] font-medium text-ink md:hidden"
         >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {open ? 'Close' : 'Menu'}
         </button>
-      </nav>
+      </div>
 
       <div
-        className={`md:hidden absolute top-full left-0 right-0 mt-2 mx-3 bg-neo-dark border border-white/10 rounded-2xl shadow-xl shadow-black/30 transition-all duration-300 ${
-          isMobileMenuOpen ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'
-        }`}
+        id="mobile-menu"
+        hidden={!open}
+        className="absolute inset-x-0 top-full border-b border-line bg-void px-5 pb-8 pt-2 md:hidden"
       >
-        <div className="px-6 py-6 space-y-4">
+        <nav aria-label="Main" className="flex flex-col">
+          <Link href="/" className="py-3 text-2xl font-semibold text-ink">
+            Home
+          </Link>
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className={`block py-2 font-medium transition-colors ${
-                pathname === link.href
-                  ? 'text-accent-cyan'
-                  : 'text-white/70 hover:text-white'
-              }`}
+              aria-current={pathname === link.href ? 'page' : undefined}
+              className="py-3 text-2xl font-semibold text-ink aria-[current=page]:text-lilac"
             >
               {link.label}
             </Link>
           ))}
-          <a
-            href={SITE.cv}
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="block mt-4 px-5 py-3 rounded-full border border-white/15 text-center font-medium"
-          >
-            Download CV
-          </a>
-        </div>
+        </nav>
+        <AppStoreButton className="mt-6 w-full" />
       </div>
     </header>
   )

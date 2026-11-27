@@ -1,5 +1,3 @@
-'use client'
-
 import Image from 'next/image'
 
 interface HyperboolaLogoProps {
@@ -8,20 +6,16 @@ interface HyperboolaLogoProps {
 
 export default function HyperboolaLogo({ size = 'sm' }: HyperboolaLogoProps) {
   const isLarge = size === 'lg'
-  const iconSize = isLarge ? 64 : 32
+  const iconSize = isLarge ? 64 : 26
 
   return (
-    <div className={`flex items-center ${isLarge ? 'gap-5' : 'gap-3'}`}>
-      <Image
-        src="/logo-noback.png"
-        alt="Hyperboola"
-        width={iconSize}
-        height={iconSize}
-        className="shrink-0"
-      />
-      <span className={`font-display font-bold ${isLarge ? 'text-[48px] leading-none tracking-tight' : 'text-xl tracking-tight'}`}>
-        Hyper<span className="text-gradient">boola</span>
+    <span className={`flex items-center ${isLarge ? 'gap-5' : 'gap-2.5'}`}>
+      <Image src="/logo-noback.png" alt="" width={iconSize} height={iconSize} className="shrink-0" />
+      <span
+        className={`font-semibold text-ink tracking-[-0.02em] ${isLarge ? 'text-[48px] leading-none' : 'text-[19px]'}`}
+      >
+        Hyperboola
       </span>
-    </div>
+    </span>
   )
 }

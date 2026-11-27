@@ -9,5 +9,6 @@ export const SITE = {
   aperidataInstagram: 'https://instagram.com/aperidata',
   websiteRepo: 'https://github.com/Hyperboola/hyperboola-website',
   appStore: 'https://apps.apple.com/it/app/oorbit/id6769432773',
+  appStoreId: '6769432773',
   cv: '/Michele_Tarantino_CV.pdf',
 }

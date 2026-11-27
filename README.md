@@ -1,61 +1,31 @@
-# 🌐 Hyperboola Website
+# hyperboola.com
 
-Official website for Hyperboola — Software company building innovative digital products.
+Website of Hyperboola: OOrbit (one-tap space game for iPhone) and Aperidata (daily charts from ISTAT data).
 
-![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
-![Tailwind](https://img.shields.io/badge/Tailwind-3-38bdf8?style=flat-square&logo=tailwindcss)
-
-## 🚀 Quick Start
-
-### 1. Install dependencies
+Next.js 16 (App Router), TypeScript, Tailwind CSS 3. Deployed on Vercel from `main`.
 
 ```bash
 npm install
+npm run dev     # http://localhost:3000
+npm run build
 ```
 
-### 2. Start the dev server
+## Pages
 
-```bash
-npm run dev
-```
+| Route | What |
+|---|---|
+| `/` | Home: playable mini OOrbit, game features, Aperidata, studio note |
+| `/oorbit` | OOrbit: how to play, screenshots, ships, details (old `/products` redirects here) |
+| `/aperidata` | How the Aperidata pipeline works (old `/data` redirects here) |
+| `/about` | Michele: background, skills, CV |
+| `/contact` | Email and links |
+| `/privacy`, `/terms` | Legal |
 
-### 3. Open the browser
+## Where things are
 
-Go to [http://localhost:3000](http://localhost:3000)
-
-## 📁 Project Structure
-
-```
-hyperboola/
-├── src/
-│   ├── app/                    # Pages (App Router)
-│   │   ├── page.tsx            # Homepage
-│   │   ├── layout.tsx          # Root layout
-│   │   ├── products/           # Products page
-│   │   ├── about/              # About page
-│   │   └── contact/            # Contact page
-│   ├── components/             # React components
-│   │   ├── Navbar.tsx          # Navigation bar
-│   │   ├── Footer.tsx          # Footer
-│   │   └── HyperboolaLogo.tsx  # Logo component (hyperbola mark)
-│   └── styles/
-│       └── globals.css         # Global styles + Tailwind
-├── public/                     # Static assets
-├── tailwind.config.js          # Tailwind config
-├── next.config.js              # Next.js config
-└── package.json
-```
-
-## 🛠️ Tech Stack
-
-- **Framework**: Next.js 16 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **Fonts**: Syne + Outfit (Google Fonts)
-
----
-
-Made with 💜 by Hyperboola
+- `src/lib/site.ts`: links, email, App Store ID. Edit here, not in the pages.
+- `src/components/OrbitGame.tsx`: the playable canvas demo on the home page.
+- `public/oorbit/`: planets, ships and wordmark cut from the real game screenshots.
+- `public/og.png`: share image for links (1200×630).
+- `src/fonts/`: Parkinsans, self-hosted (SIL Open Font License, see `OFL.txt`).
+- Colours in `tailwind.config.js` come from the game: black space, lilac `#D0BCFF` (PLAY button), amber `#FFC107` (stars).

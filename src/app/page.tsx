@@ -1,126 +1,168 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, Github, Linkedin, FileText } from 'lucide-react'
+import AppStoreButton from '@/components/AppStoreButton'
+import OrbitGame from '@/components/OrbitGame'
+import HyperbolaDiagram from '@/components/HyperbolaDiagram'
 import { SITE } from '@/lib/site'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  // Shows Apple's "Get OOrbit" banner at the top of the page in iOS Safari.
+  itunes: { appId: SITE.appStoreId },
+}
+
+const screens = [
+  {
+    src: '/products/6.png',
+    alt: 'OOrbit missions screen: orbit 10 planets in a row, collect 10 stars in a row, collect 100 stars',
+    title: 'Missions',
+    text: 'Goals like orbiting 10 planets in a row. Each one pays out stars when you finish it.',
+  },
+  {
+    src: '/products/7.png',
+    alt: 'OOrbit shop: Shuttle, Satellite, Rocket, Vega and Spotnik ships with their star prices',
+    title: 'Ships',
+    text: '11 ships to unlock with your stars. Can’t pick one? Set it to random.',
+  },
+  {
+    src: '/products/9.png',
+    alt: 'OOrbit daily gift: claim 200 stars, or watch an ad to double them',
+    title: 'Daily gift',
+    text: 'Free stars every day you open the game, and a streak that keeps count.',
+  },
+]
 
 export default function Home() {
   return (
     <>
-      {/* Intro */}
-      <section className="pt-36 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-60" />
-        <div className="relative max-w-5xl mx-auto px-6">
-          <p className="text-accent-cyan font-mono text-sm mb-4">Hyperboola · independent projects by {SITE.owner}</p>
-          <h1 className="font-display font-bold text-4xl md:text-6xl leading-tight mb-6">
-            Data engineer who also <span className="text-gradient">builds and ships</span> products.
+      {/* OOrbit, playable */}
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-6 sm:px-8 md:grid-cols-[minmax(0,1fr),340px] md:gap-16 md:pb-28 md:pt-10 lg:grid-cols-[minmax(0,1fr),360px]">
+        <div>
+          <Image
+            src="/oorbit/wordmark.webp"
+            alt="OOrbit"
+            width={640}
+            height={303}
+            priority
+            className="-ml-[6%] h-auto w-[190px] sm:w-[230px]"
+          />
+          <h1 className="mt-6 text-[clamp(3rem,8.5vw,6.25rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
+            <span className="block">One tap.</span>
+            <span className="block">Next planet.</span>
           </h1>
-          <p className="text-lg md:text-xl text-white/60 max-w-2xl leading-relaxed mb-10">
-            I&apos;m Michele, a senior data engineer based in Milan. By day I build data pipelines on Databricks and Azure.
-            Here are my personal projects: a mobile game on the App Store and a data pipeline that turns official
-            ISTAT statistics into daily posts.
+          <p className="mt-7 max-w-[40ch] text-[19px] leading-[1.5] text-haze sm:text-[21px]">
+            OOrbit is a space game you play with one finger. Your ship circles a planet; tap to let go and fly to the
+            next one. Let go at the wrong moment and you drift off into space.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/data"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-neo-black font-semibold hover:bg-white/90 transition-colors"
-            >
-              See Aperidata <ArrowRight size={18} />
-            </Link>
-            <a
-              href={SITE.cv}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 hover:border-white/30 transition-colors font-medium"
-            >
-              <FileText size={18} /> Download CV
-            </a>
-            <a
-              href={SITE.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 hover:border-white/30 transition-colors font-medium"
-            >
-              <Linkedin size={18} /> LinkedIn
-            </a>
+          <div className="mt-9 flex flex-col items-start gap-4">
+            <AppStoreButton />
+            <p className="text-[15px] text-dim">Free on iPhone. A one-time €4.99 removes the ads.</p>
           </div>
         </div>
-      </section>
 
-      {/* Projects */}
-      <section className="pb-24">
-        <div className="max-w-5xl mx-auto px-6">
-          <h2 className="font-display font-semibold text-2xl mb-8">Projects</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Link
-              href="/data"
-              className="group rounded-2xl glass p-6 hover:border-white/20 transition-colors flex flex-col"
-            >
-              <div className="rounded-xl overflow-hidden mb-5 border border-white/5">
-                <Image
-                  src="/aperidata/esempio-serie.jpg"
-                  alt="Three slides of an Aperidata post: cover, chart and closing"
-                  width={1640}
-                  height={675}
-                  className="w-full h-auto"
-                />
-              </div>
-              <span className="text-xs uppercase tracking-wider text-white/40">Data engineering · Python</span>
-              <h3 className="font-display font-semibold text-xl mt-1 mb-2">Aperidata</h3>
-              <p className="text-white/55 leading-relaxed mb-4">
-                A pipeline that picks one official ISTAT statistic a day, validates it and turns it into an Instagram
-                carousel and an animated video. No AI in the loop: every number is computed from the data.
-              </p>
-              <span className="mt-auto inline-flex items-center gap-2 text-accent-cyan text-sm font-medium">
-                How it works <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </span>
-            </Link>
-
-            <Link
-              href="/products"
-              className="group rounded-2xl glass p-6 hover:border-white/20 transition-colors flex flex-col"
-            >
-              <div className="rounded-xl overflow-hidden mb-5 border border-white/5 bg-[#0a1628] h-[220px] flex items-center justify-center">
-                <div className="w-32 h-32 rounded-[1.75rem] overflow-hidden shadow-xl shadow-black/50 relative">
-                  <Image src="/products/oorbit-app-icon.png" alt="OOrbit app icon" fill className="object-cover" />
-                </div>
-              </div>
-              <span className="text-xs uppercase tracking-wider text-white/40">Mobile game · Flutter</span>
-              <h3 className="font-display font-semibold text-xl mt-1 mb-2">OOrbit</h3>
-              <p className="text-white/55 leading-relaxed mb-4">
-                A mobile game built with Flutter and Dart and published on the Apple App Store.
-              </p>
-              <span className="mt-auto inline-flex items-center gap-2 text-accent-cyan text-sm font-medium">
-                About the game <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </span>
-            </Link>
+        <figure className="mx-auto w-full max-w-[400px] md:max-w-none">
+          <div className="aspect-[4/5] overflow-hidden rounded-[34px] border border-line md:aspect-[9/16]">
+            <OrbitGame />
           </div>
-        </div>
+          <figcaption className="mt-4 text-center text-[15px] text-dim">
+            Go on, it’s playable.
+          </figcaption>
+        </figure>
       </section>
 
-      {/* About + contact strip */}
-      <section className="pb-28">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="rounded-2xl glass p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div>
-              <h2 className="font-display font-semibold text-2xl mb-2">Want to talk?</h2>
-              <p className="text-white/55 max-w-xl">
-                I&apos;m open to senior data engineering roles, including opportunities in Ticino, Switzerland.
-              </p>
+      {/* What the stars are for */}
+      <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8 md:pb-32">
+        <h2 className="text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+          Stars, missions, ships
+        </h2>
+        <p className="mt-4 max-w-measure text-[19px] text-haze">
+          Every run earns stars. Spend them on new ships, chase missions for more, and come back tomorrow for a free
+          gift.
+        </p>
+
+        <ul className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible sm:px-0 sm:pb-0">
+          {screens.map((s) => (
+            <li key={s.title} className="w-[72%] shrink-0 snap-start sm:w-auto">
+              <Image
+                src={s.src}
+                alt={s.alt}
+                width={1284}
+                height={2778}
+                sizes="(min-width: 1152px) 340px, (min-width: 640px) 30vw, 72vw"
+                className="h-auto w-full rounded-[28px] border border-line"
+              />
+              <h3 className="mt-5 text-[19px] font-semibold">{s.title}</h3>
+              <p className="mt-1 max-w-[36ch] text-[16px] text-haze">{s.text}</p>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-12 text-[17px]">
+          <Link href="/oorbit" className="link">
+            More about OOrbit
+          </Link>
+        </p>
+      </section>
+
+      {/* Aperidata */}
+      <section className="border-t border-line">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-24 sm:px-8 md:grid-cols-[minmax(0,5fr),minmax(0,7fr)] md:items-center md:gap-16 md:py-32">
+          <div>
+            <div className="flex items-center gap-4">
+              <Image src="/aperidata/logo.png" alt="" width={48} height={48} className="rounded-xl" />
+              <h2 className="text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-none tracking-[-0.03em]">
+                Aperidata
+              </h2>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-neo-black font-semibold hover:bg-white/90 transition-colors"
-              >
-                Contact <ArrowRight size={18} />
+            <p className="mt-6 max-w-[40ch] text-[19px] text-haze">
+              The other project. Every day it picks one official ISTAT statistic, checks it, and turns it into an
+              Instagram carousel and a short video. Every number is computed from the data, and each post is reviewed
+              by hand before it goes out.
+            </p>
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[17px]">
+              <Link href="/aperidata" className="link">
+                How it works
               </Link>
-              <a
-                href={SITE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 hover:border-white/30 transition-colors font-medium"
-              >
-                <Github size={18} /> GitHub
+              <a href={SITE.aperidataInstagram} target="_blank" rel="noopener noreferrer" className="link">
+                @aperidata on Instagram
               </a>
-            </div>
+            </p>
+          </div>
+          <Image
+            src="/aperidata/esempio-serie.jpg"
+            alt="Three slides of an Aperidata post about Italian inflation: cover, chart and closing slide"
+            width={1640}
+            height={675}
+            sizes="(min-width: 1152px) 640px, (min-width: 768px) 55vw, 100vw"
+            className="h-auto w-full rounded-2xl"
+          />
+        </div>
+      </section>
+
+      {/* The name */}
+      <section className="border-t border-line">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-24 sm:px-8 md:grid-cols-[220px,minmax(0,1fr)] md:gap-16 md:py-28">
+          <HyperbolaDiagram className="h-auto w-[110px] md:w-[200px]" />
+          <div>
+            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.025em]">
+              Why Hyperboola
+            </h2>
+            <p className="mt-5 max-w-measure text-[19px] text-haze">
+              A hyperbola is the path of something moving fast enough to escape a planet’s pull: it swings in close,
+              bends around and flies off. Not far from what your ship does in OOrbit.
+            </p>
+            <p className="mt-4 max-w-measure text-[19px] text-haze">
+              Hyperboola is a one-person studio in Milan, run by Michele Tarantino.
+            </p>
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[17px]">
+              <Link href="/about" className="link">
+                About Michele
+              </Link>
+              <Link href="/contact" className="link">
+                Get in touch
+              </Link>
+            </p>
           </div>
         </div>
       </section>
