@@ -4,6 +4,7 @@ import Image from 'next/image'
 import AppStoreButton from '@/components/AppStoreButton'
 import OrbitGame from '@/components/OrbitGame'
 import HyperbolaDiagram from '@/components/HyperbolaDiagram'
+import OOrbitWordmark from '@/components/OOrbitWordmark'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -33,21 +34,30 @@ const screens = [
   },
 ]
 
+const names: { term: string; text: React.ReactNode }[] = [
+  { term: 'Maths', text: 'The hyperbola, one of the curves you get by slicing a cone.' },
+  {
+    term: 'Code',
+    text: (
+      <>
+        There’s a{' '}
+        <code className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[15px] text-ink">bool</code> in the middle:
+        true or false, the smallest type in programming.
+      </>
+    ),
+  },
+  { term: 'Space', text: 'A hyperbola is also the path of something moving fast enough to escape a planet’s pull.' },
+  { term: 'Words', text: 'Hyperbole, the figure of speech that exaggerates on purpose.' },
+]
+
 export default function Home() {
   return (
     <>
       {/* OOrbit, playable */}
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-6 sm:px-8 md:grid-cols-[minmax(0,1fr),340px] md:gap-16 md:pb-28 md:pt-10 lg:grid-cols-[minmax(0,1fr),360px]">
         <div>
-          <Image
-            src="/oorbit/wordmark.webp"
-            alt="OOrbit"
-            width={640}
-            height={303}
-            priority
-            className="-ml-[6%] h-auto w-[190px] sm:w-[230px]"
-          />
-          <h1 className="mt-6 text-[clamp(3rem,8.5vw,6.25rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
+          <OOrbitWordmark className="h-auto w-[210px] sm:w-[250px]" />
+          <h1 className="mt-8 text-[clamp(3rem,8.5vw,6.25rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
             <span className="block">One tap.</span>
             <span className="block">Next planet.</span>
           </h1>
@@ -142,17 +152,24 @@ export default function Home() {
 
       {/* The name */}
       <section className="border-t border-line">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-24 sm:px-8 md:grid-cols-[220px,minmax(0,1fr)] md:gap-16 md:py-28">
-          <HyperbolaDiagram className="h-auto w-[110px] md:w-[200px]" />
+        <div className="mx-auto grid max-w-6xl items-start gap-8 px-5 py-24 sm:px-8 md:grid-cols-[220px,minmax(0,1fr)] md:gap-16 md:py-28">
+          <HyperbolaDiagram className="mt-2 hidden h-auto w-[200px] md:block" />
           <div>
             <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.025em]">
               Why Hyperboola
             </h2>
             <p className="mt-5 max-w-measure text-[19px] text-haze">
-              A hyperbola is the path of something moving fast enough to escape a planet’s pull: it swings in close,
-              bends around and flies off. Not far from what your ship does in OOrbit.
+              There’s no single story behind the name. It packs in four things at once.
             </p>
-            <p className="mt-4 max-w-measure text-[19px] text-haze">
+            <dl className="mt-8 grid max-w-3xl gap-x-12 gap-y-7 sm:grid-cols-2">
+              {names.map((n) => (
+                <div key={n.term} className="border-t border-line pt-4">
+                  <dt className="text-[17px] font-semibold text-ink">{n.term}</dt>
+                  <dd className="mt-1 text-[16px] text-haze">{n.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-10 max-w-measure text-[19px] text-haze">
               Hyperboola is a one-person studio in Milan, run by Michele Tarantino.
             </p>
             <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[17px]">
