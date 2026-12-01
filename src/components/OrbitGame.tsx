@@ -8,6 +8,10 @@ import { useEffect, useRef } from 'react'
  * tangent. Entering the next planet's gravity ring captures it. Leaving the
  * screen ends the run. Before anyone touches it, it plays itself.
  * Planet and ship images are cut from the real game.
+ *
+ * Motion is kept smooth on purpose: the ship joins the new orbit along a
+ * curve that matches its speed and heading at both ends, the launch ramps up
+ * over a few frames, and the camera moves on a damped spring.
  */
 
 const PLANET_SRC = ['earth', 'ice', 'swirl', 'purple', 'blue'].map((n) => `/oorbit/planet-${n}.webp`)
@@ -25,9 +29,43 @@ type Planet = {
 
 type Pickup = { x: number; y: number; taken: boolean }
 
-type Mode = 'orbit' | 'fly' | 'lost'
+type Mode = 'orbit' | 'fly' | 'capture' | 'lost'
+
+type Capture = {
+  p0x: number
+  p0y: number
+  v0x: number
+  v0y: number
+  p1x: number
+  p1y: number
+  v1x: number
+  v1y: number
+  T: number
+  t: number
+  theta1: number
+}
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a)
+
+// Cubic Hermite curve between two points with given velocities.
+function hermite(c: Capture, u: number): [number, number, number, number] {
+  const u2 = u * u
+  const u3 = u2 * u
+  const h00 = 2 * u3 - 3 * u2 + 1
+  const h10 = u3 - 2 * u2 + u
+  const h01 = -2 * u3 + 3 * u2
+  const h11 = u3 - u2
+  const d00 = 6 * u2 - 6 * u
+  const d10 = 3 * u2 - 4 * u + 1
+  const d01 = -6 * u2 + 6 * u
+  const d11 = 3 * u2 - 2 * u
+  const T = c.T
+  const x = h00 * c.p0x + h10 * T * c.v0x + h01 * c.p1x + h11 * T * c.v1x
+  const y = h00 * c.p0y + h10 * T * c.v0y + h01 * c.p1y + h11 * T * c.v1y
+  const vx = (d00 * c.p0x + d10 * T * c.v0x + d01 * c.p1x + d11 * T * c.v1x) / T
+  const vy = (d00 * c.p0y + d10 * T * c.v0y + d01 * c.p1y + d11 * T * c.v1y) / T
+  return [x, y, vx, vy]
+}
 
 export default function OrbitGame({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -61,12 +99,17 @@ export default function OrbitGame({ className = '' }: { className?: string }) {
     let mode: Mode = 'orbit'
     let theta = 0
     let dir = 1
-    let rr = 0
     let px = 0
     let py = 0
     let vx = 0
     let vy = 0
+    let cap: Capture | null = null
+    let launchT = 0
+    let launchFrom = 0
     let camY = 0
+    let camV = 0
+    let camTarget = 0
+    let fade = 0
     let score = 0
     let stars = 0
     let best = 0
@@ -80,8 +123,11 @@ export default function OrbitGame({ className = '' }: { className?: string }) {
     let raf = 0
     let last = 0
 
-    const OMEGA = 2.5 // rad/s while orbiting
-    const speed = () => 330 * s // px/s while flying
+    const OMEGA = 3 // rad/s while orbiting
+    const LAUNCH_RAMP = 0.18 // s to reach full speed after a tap
+    const CAM_K = 12 // camera spring stiffness (critically damped)
+    const fly = () => 270 * s // px/s while flying
+    const orbitSpeed = (p: Planet) => OMEGA * p.orbit
 
     function makePlanet(x: number, y: number): Planet {
       const r = rand(30, 44) * s
@@ -111,29 +157,32 @@ export default function OrbitGame({ className = '' }: { className?: string }) {
       }
     }
 
+    function setOrbitPos() {
+      const p = planets[cur]
+      const v = orbitSpeed(p)
+      px = p.x + Math.cos(theta) * p.orbit
+      py = p.y + Math.sin(theta) * p.orbit
+      vx = dir * v * -Math.sin(theta)
+      vy = dir * v * Math.cos(theta)
+    }
+
     function resetRun() {
       planets = [makePlanet(W * 0.5, H * 0.7)]
       pickups = []
       for (let i = 0; i < 6; i++) addPlanet()
       cur = 0
       mode = 'orbit'
+      cap = null
       theta = Math.PI * 0.85
       dir = Math.random() < 0.5 ? 1 : -1
-      rr = planets[0].orbit
       camY = 0
+      camV = 0
+      camTarget = 0
       score = 0
       stars = 0
       sinceCapture = 0
       jumps = 0
-      placeShipOnOrbit()
-    }
-
-    function placeShipOnOrbit() {
-      const p = planets[cur]
-      px = p.x + Math.cos(theta) * rr
-      py = p.y + Math.sin(theta) * rr
-      vx = dir * OMEGA * rr * -Math.sin(theta)
-      vy = dir * OMEGA * rr * Math.cos(theta)
+      setOrbitPos()
     }
 
     function makeBackdrop() {
@@ -163,13 +212,67 @@ export default function OrbitGame({ className = '' }: { className?: string }) {
     }
 
     function jump() {
-      if (mode !== 'orbit') return
+      if (mode !== 'orbit' && mode !== 'capture') return
+      cap = null
       mode = 'fly'
-      const v = speed()
-      const len = Math.hypot(vx, vy) || 1
-      vx = (vx / len) * v
-      vy = (vy / len) * v
+      launchT = 0
+      launchFrom = Math.hypot(vx, vy)
       jumps++
+    }
+
+    // Plan a curve from where the ship crosses the gravity ring to a point on
+    // the orbit further ahead, matching speed and heading at both ends.
+    function beginCapture(i: number) {
+      const p = planets[i]
+      const dx = px - p.x
+      const dy = py - p.y
+      dir = dx * vy - dy * vx >= 0 ? 1 : -1
+      const th0 = Math.atan2(dy, dx)
+      const vOrb = orbitSpeed(p)
+      const vIn = Math.hypot(vx, vy)
+      let chosen: Capture | null = null
+      let fallback: Capture | null = null
+      let fallbackMin = -Infinity
+      for (const delta of [0.9, 1.2, 1.5, 1.9, 2.3, 2.8]) {
+        const th1 = th0 + dir * delta
+        const c: Capture = {
+          p0x: px,
+          p0y: py,
+          v0x: vx,
+          v0y: vy,
+          p1x: p.x + Math.cos(th1) * p.orbit,
+          p1y: p.y + Math.sin(th1) * p.orbit,
+          v1x: dir * vOrb * -Math.sin(th1),
+          v1y: dir * vOrb * Math.cos(th1),
+          T: 1,
+          t: 0,
+          theta1: th1,
+        }
+        const len = Math.hypot(c.p1x - px, c.p1y - py) * 1.25
+        c.T = (2 * len) / (vIn + vOrb)
+        let minD = Infinity
+        let maxD = 0
+        for (let k = 1; k < 24; k++) {
+          const [x, y] = hermite(c, k / 24)
+          const d = Math.hypot(x - p.x, y - p.y)
+          if (d < minD) minD = d
+          if (d > maxD) maxD = d
+        }
+        if (minD > p.r + 8 * s && maxD < p.g + 22 * s) {
+          chosen = c
+          break
+        }
+        if (minD > fallbackMin) {
+          fallbackMin = minD
+          fallback = c
+        }
+      }
+      cap = chosen ?? fallback
+      mode = 'capture'
+      cur = i
+      score++
+      if (userStarted && score > best) best = score
+      while (planets.length < cur + 6) addPlanet()
     }
 
     function wouldReachNext(): boolean {
@@ -190,29 +293,35 @@ export default function OrbitGame({ className = '' }: { className?: string }) {
     function update(dt: number) {
       if (mode === 'orbit') {
         sinceCapture += dt
-        const p = planets[cur]
-        rr += (p.orbit - rr) * Math.min(1, dt * 6)
-        theta += dir * (OMEGA * p.orbit) / Math.max(rr, 1) * dt
-        placeShipOnOrbit()
+        theta += dir * OMEGA * dt
+        setOrbitPos()
         if (autoplay && sinceCapture > 0.5 && wouldReachNext()) jump()
+      } else if (mode === 'capture' && cap) {
+        cap.t += dt
+        const u = Math.min(1, cap.t / cap.T)
+        ;[px, py, vx, vy] = hermite(cap, u)
+        if (u >= 1) {
+          // carry the leftover part of this frame into the orbit, so no time is lost
+          const extra = cap.t - cap.T
+          theta = cap.theta1 + dir * OMEGA * extra
+          cap = null
+          mode = 'orbit'
+          sinceCapture = extra
+          setOrbitPos()
+        }
       } else if (mode === 'fly') {
+        launchT += dt
+        const k = Math.min(1, launchT / LAUNCH_RAMP)
+        const spd = launchFrom + (fly() - launchFrom) * (1 - (1 - k) * (1 - k))
+        const len = Math.hypot(vx, vy) || 1
+        vx = (vx / len) * spd
+        vy = (vy / len) * spd
         px += vx * dt
         py += vy * dt
         for (let i = cur + 1; i < Math.min(planets.length, cur + 3); i++) {
           const p = planets[i]
-          const dx = px - p.x
-          const dy = py - p.y
-          const d = Math.hypot(dx, dy)
-          if (d < p.g) {
-            cur = i
-            mode = 'orbit'
-            theta = Math.atan2(dy, dx)
-            rr = d
-            dir = dx * vy - dy * vx > 0 ? 1 : -1
-            sinceCapture = 0
-            score++
-            if (userStarted && score > best) best = score
-            while (planets.length < cur + 6) addPlanet()
+          if (Math.hypot(px - p.x, py - p.y) < p.g) {
+            beginCapture(i)
             break
           }
         }
@@ -223,8 +332,10 @@ export default function OrbitGame({ className = '' }: { className?: string }) {
         }
       } else if (mode === 'lost') {
         lostT += dt
-        if (lostT > 1.1) resetRun()
+        if (lostT > 0.7) fade = Math.min(1, (lostT - 0.7) / 0.3)
+        if (lostT > 1.0) resetRun()
       }
+      if (mode !== 'lost' && fade > 0) fade = Math.max(0, fade - dt / 0.35)
 
       // stars along the way
       for (const k of pickups) {
@@ -234,9 +345,11 @@ export default function OrbitGame({ className = '' }: { className?: string }) {
         }
       }
 
-      // camera follows the current planet
+      // camera: smoothed target, critically damped spring
       const target = planets[cur].y - H * 0.7
-      camY += (target - camY) * Math.min(1, dt * 2.6)
+      camTarget += (target - camTarget) * Math.min(1, dt * 7)
+      camV += (CAM_K * (camTarget - camY) - 2 * Math.sqrt(CAM_K) * camV) * dt
+      camY += camV * dt
     }
 
     function draw() {
@@ -268,8 +381,9 @@ export default function OrbitGame({ className = '' }: { className?: string }) {
         ctx.beginPath()
         ctx.arc(p.x, y, p.g, 0, Math.PI * 2)
         ctx.stroke()
-        if (i === cur && mode === 'orbit') {
-          ctx.strokeStyle = 'rgba(255,255,255,0.30)'
+        if (i === cur && (mode === 'orbit' || mode === 'capture')) {
+          const a = mode === 'capture' && cap ? 0.3 * Math.min(1, cap.t / cap.T) : 0.3
+          ctx.strokeStyle = `rgba(255,255,255,${a.toFixed(3)})`
           ctx.setLineDash([5 * s, 6 * s])
           ctx.beginPath()
           ctx.arc(p.x, y, p.orbit, 0, Math.PI * 2)
@@ -302,7 +416,7 @@ export default function OrbitGame({ className = '' }: { className?: string }) {
         ctx.fill()
       }
 
-      // ship
+      // ship, always pointing where it's going
       if (mode !== 'lost' || lostT < 0.25) {
         const h = 27 * s
         const w = h * SHIP_RATIO
@@ -359,6 +473,12 @@ export default function OrbitGame({ className = '' }: { className?: string }) {
         ctx.fillText(msg, W / 2, by + ph / 2 + 1)
         ctx.textBaseline = 'alphabetic'
       }
+
+      // fade to black between runs
+      if (fade > 0) {
+        ctx.fillStyle = `rgba(0,0,0,${fade.toFixed(3)})`
+        ctx.fillRect(0, 0, W, H)
+      }
     }
 
     function frame(t: number) {
@@ -389,11 +509,12 @@ export default function OrbitGame({ className = '' }: { className?: string }) {
         userStarted = true
         autoplay = false
         resetRun()
+        fade = 1
         stop()
         start()
         return
       }
-      if (mode === 'orbit') jump()
+      jump()
     }
 
     const onPointerDown = (e: PointerEvent) => {
