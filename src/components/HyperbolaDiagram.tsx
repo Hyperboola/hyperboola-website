@@ -22,8 +22,8 @@ export default function HyperbolaDiagram({ className = '' }: { className?: strin
     <svg viewBox="-150 -170 200 340" className={className} aria-hidden="true">
       <circle cx={-C} cy={0} r={r + 30} fill="none" stroke="rgba(255,255,255,0.10)" strokeWidth="1" />
       <image href="/oorbit/planet-blue.webp" x={-C - r} y={-r} width={r * 2} height={r * 2} />
-      <path d={PATH} fill="none" stroke="#D0BCFF" strokeWidth="1.5" strokeDasharray="4 6" strokeLinecap="round" />
-      <circle cx={(-A * Math.cosh(1.85)).toFixed(2)} cy={(B * Math.sinh(-1.85)).toFixed(2)} r="3.5" fill="#F5F3FF" />
+      <path d={PATH} fill="none" stroke="#6CD3FF" strokeWidth="1.5" strokeDasharray="4 6" strokeLinecap="round" />
+      <circle cx={(-A * Math.cosh(1.85)).toFixed(2)} cy={(B * Math.sinh(-1.85)).toFixed(2)} r="3.5" fill="#F3F7FF" />
     </svg>
   )
 }

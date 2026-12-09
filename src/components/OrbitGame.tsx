@@ -14,7 +14,7 @@ import { useEffect, useRef } from 'react'
  * over a few frames, and the camera moves on a damped spring.
  */
 
-const PLANET_SRC = ['earth', 'ice', 'swirl', 'purple', 'blue'].map((n) => `/oorbit/planet-${n}.webp`)
+const PLANET_SRC = ['earth', 'lava', 'swirl', 'mars', 'purple', 'blue', 'violet', 'rose'].map((n) => `/oorbit/planet-${n}.webp`)
 const SHIP_SRC = '/oorbit/ship-shuttle.webp'
 const SHIP_RATIO = 188 / 240
 
@@ -433,22 +433,41 @@ export default function OrbitGame({ className = '' }: { className?: string }) {
         ctx.restore()
       }
 
-      // HUD, like the game: planets and stars top left
+      // HUD, like the game: star pill top left, planet count big in the middle
       const fs = Math.round(13 * s)
-      ctx.font = `500 ${fs}px ui-sans-serif, system-ui, -apple-system, sans-serif`
-      ctx.textBaseline = 'alphabetic'
+      ctx.textBaseline = 'middle'
+      ctx.font = `700 ${fs}px ui-sans-serif, system-ui, -apple-system, sans-serif`
+      const starTxt = String(stars)
+      const pillH = 28 * s
+      const pillW = fs * 1.3 + ctx.measureText(starTxt).width + 26 * s
+      const pillX = 14 * s
+      const pillY = 16 * s
+      ctx.fillStyle = 'rgba(16,22,46,0.85)'
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)'
+      ctx.lineWidth = Math.max(1, s)
+      ctx.beginPath()
+      if (ctx.roundRect) ctx.roundRect(pillX, pillY, pillW, pillH, pillH / 2)
+      else ctx.rect(pillX, pillY, pillW, pillH)
+      ctx.fill()
+      ctx.stroke()
       ctx.textAlign = 'left'
-      ctx.fillStyle = 'rgba(255,255,255,0.92)'
-      ctx.fillText(`Planets: ${score}`, 16 * s, 30 * s)
       ctx.fillStyle = '#FFC107'
-      ctx.fillText('★', 16 * s, 30 * s + fs * 1.45)
-      ctx.fillStyle = 'rgba(255,255,255,0.92)'
-      ctx.fillText(String(stars), 16 * s + fs * 1.25, 30 * s + fs * 1.45)
+      ctx.fillText('★', pillX + 11 * s, pillY + pillH / 2 + 1)
+      ctx.fillStyle = 'rgba(255,255,255,0.95)'
+      ctx.fillText(starTxt, pillX + 11 * s + fs * 1.3, pillY + pillH / 2 + 1)
+
+      ctx.textAlign = 'center'
+      ctx.font = `800 ${Math.round(30 * s)}px ui-sans-serif, system-ui, -apple-system, sans-serif`
+      ctx.fillStyle = '#FFFFFF'
+      ctx.fillText(String(score), W / 2, pillY + pillH / 2 + 2)
+
       if (best > 0) {
         ctx.textAlign = 'right'
-        ctx.fillStyle = 'rgba(255,255,255,0.45)'
-        ctx.fillText(`Best: ${best}`, W - 16 * s, 30 * s)
+        ctx.font = `600 ${fs}px ui-sans-serif, system-ui, -apple-system, sans-serif`
+        ctx.fillStyle = 'rgba(255,255,255,0.5)'
+        ctx.fillText(`Best ${best}`, W - 16 * s, pillY + pillH / 2 + 1)
       }
+      ctx.textBaseline = 'alphabetic'
 
       // messages
       let msg = ''
@@ -463,12 +482,12 @@ export default function OrbitGame({ className = '' }: { className?: string }) {
         const pw = tw + 32 * s
         const bx = W / 2 - pw / 2
         const by = H - 24 * s - ph
-        ctx.fillStyle = mode === 'lost' ? 'rgba(0,0,0,0.75)' : '#D0BCFF'
+        ctx.fillStyle = mode === 'lost' ? 'rgba(0,0,0,0.75)' : '#6CD3FF'
         ctx.beginPath()
         if (ctx.roundRect) ctx.roundRect(bx, by, pw, ph, ph / 2)
         else ctx.rect(bx, by, pw, ph)
         ctx.fill()
-        ctx.fillStyle = mode === 'lost' ? 'rgba(255,255,255,0.92)' : '#21183F'
+        ctx.fillStyle = mode === 'lost' ? 'rgba(255,255,255,0.92)' : '#0D0F26'
         ctx.textBaseline = 'middle'
         ctx.fillText(msg, W / 2, by + ph / 2 + 1)
         ctx.textBaseline = 'alphabetic'

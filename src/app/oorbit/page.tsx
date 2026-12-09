@@ -28,15 +28,15 @@ const steps = [
 ]
 
 const screenshots = [
-  { src: '/products/1.png', alt: 'Main menu with the Play button, missions, shop and daily gift' },
-  { src: '/products/2.png', alt: 'A run starting: the ship orbits a green and blue planet' },
-  { src: '/products/3.png', alt: 'The ship circling an ice planet, with the next planets above' },
-  { src: '/products/4.png', alt: 'Flying towards a blue planet' },
-  { src: '/products/5.png', alt: 'The ship flying through open space between planets' },
-  { src: '/products/6.png', alt: 'Missions screen with progress bars and star rewards' },
-  { src: '/products/7.png', alt: 'Shop with ships priced in stars' },
-  { src: '/products/8.png', alt: 'Settings: music, sound, haptics, remove ads' },
-  { src: '/products/9.png', alt: 'Daily gift with a streak counter' },
+  { src: '/oorbit/screens/01-home.webp', alt: 'Main menu with the Play button, missions, ships, settings and the daily gift' },
+  { src: '/oorbit/screens/02-start.webp', alt: 'A run starting: the ship orbits a green and blue planet' },
+  { src: '/oorbit/screens/03-orbit.webp', alt: 'The ship circling a lava planet, with the next planets above' },
+  { src: '/oorbit/screens/04-flight.webp', alt: 'The ship flying through open space between two planets' },
+  { src: '/oorbit/screens/05-game-over.webp', alt: 'Game over: 10 planets orbited, stars earned and progress to the next ship' },
+  { src: '/oorbit/screens/06-missions.webp', alt: 'Missions screen with progress bars and star rewards' },
+  { src: '/oorbit/screens/07-shop.webp', alt: 'Shop with ships priced in stars' },
+  { src: '/oorbit/screens/08-settings.webp', alt: 'Settings: music, sound, haptics, remove ads' },
+  { src: '/oorbit/screens/09-daily-gift.webp', alt: 'Daily gift: 200 stars, or 400 with a short video' },
 ]
 
 const ships = [
@@ -45,6 +45,12 @@ const ships = [
   { name: 'Rocket', price: '2,500', src: '/oorbit/ship-rocket.webp', w: 133, h: 240 },
   { name: 'Vega', price: '5,000', src: '/oorbit/ship-vega.webp', w: 202, h: 240 },
   { name: 'Spotnik', price: '10,000', src: '/oorbit/ship-spotnik.webp', w: 123, h: 240 },
+  { name: 'Atlas', price: '25,000', src: '/oorbit/ship-atlas.webp', w: 113, h: 240 },
+  { name: 'Space Explorer', price: '50,000', src: '/oorbit/ship-space-explorer.webp', w: 95, h: 240 },
+  { name: 'Inter Stellar', price: '75,000', src: '/oorbit/ship-inter-stellar.webp', w: 135, h: 214 },
+  { name: 'Optimus', price: '100,000', src: '/oorbit/ship-optimus.webp', w: 111, h: 240 },
+  { name: 'Falcon', price: '250,000', src: '/oorbit/ship-falcon.webp', w: 165, h: 240 },
+  { name: 'No Space-Time', price: '1,000,000', src: '/oorbit/ship-no-space-time.webp', w: 229, h: 121 },
 ]
 
 const details: [string, React.ReactNode][] = [
@@ -83,10 +89,10 @@ export default function OOrbitPage() {
           </div>
         </div>
         <Image
-          src="/products/3.png"
-          alt="OOrbit gameplay: the ship circling an ice planet, with the next planets above"
-          width={1284}
-          height={2778}
+          src="/oorbit/screens/03-orbit.webp"
+          alt="OOrbit gameplay: the ship circling a lava planet, with the next planets above"
+          width={1320}
+          height={2868}
           sizes="300px"
           priority
           className="mx-auto h-auto w-[260px] rounded-[34px] border border-line md:w-full"
@@ -98,7 +104,7 @@ export default function OOrbitPage() {
         <ol className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
           {steps.map((s, i) => (
             <li key={s.title}>
-              <span className="block text-[56px] font-semibold leading-none tracking-[-0.04em] text-lilac tabular-nums">
+              <span className="block text-[56px] font-semibold leading-none tracking-[-0.04em] text-orbit tabular-nums">
                 {i + 1}
               </span>
               <h3 className="mt-4 text-[21px] font-semibold">{s.title}</h3>
@@ -125,8 +131,8 @@ export default function OOrbitPage() {
               <Image
                 src={s.src}
                 alt={s.alt}
-                width={1284}
-                height={2778}
+                width={1320}
+                height={2868}
                 sizes="230px"
                 className="h-auto w-full rounded-[24px] border border-line"
               />
@@ -138,10 +144,10 @@ export default function OOrbitPage() {
       <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8 md:pb-32">
         <h2 className="text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em]">Ships</h2>
         <p className="mt-4 max-w-measure text-[19px] text-haze">
-          You start with the Shuttle. Stars unlock the rest, 11 in all, and there’s a random mode if you can’t
-          choose.
+          You start with the Shuttle. Stars unlock the other ten, from the Satellite at 1,000 to the No Space-Time
+          at a million, and there’s a random mode if you can’t choose.
         </p>
-        <ul className="mt-12 grid grid-cols-3 gap-x-6 gap-y-10 sm:grid-cols-5">
+        <ul className="mt-12 grid grid-cols-3 gap-x-6 gap-y-10 sm:grid-cols-4 lg:grid-cols-6">
           {ships.map((ship) => (
             <li key={ship.name} className="flex flex-col items-center text-center">
               <div className="flex h-24 items-end">
@@ -171,7 +177,6 @@ export default function OOrbitPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-10 text-[15px] text-dim">These are the first five. The rest are in the shop.</p>
       </section>
 
       <section className="border-t border-line">

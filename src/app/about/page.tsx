@@ -49,7 +49,7 @@ export default function About() {
         <div className="mt-10 flex flex-wrap gap-3">
           <a
             href={SITE.cv}
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-lilac px-6 font-semibold text-lilac-ink transition-[filter] hover:brightness-105"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-orbit px-6 font-semibold text-orbit-ink transition-[filter] hover:brightness-105"
           >
             <FileText size={18} aria-hidden="true" /> Download CV (PDF)
           </a>

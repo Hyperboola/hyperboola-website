@@ -37,7 +37,7 @@ export default function Navbar() {
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
                 className={`text-[15px] font-medium transition-colors ${
-                  active ? 'text-ink underline decoration-lilac decoration-2 underline-offset-[10px]' : 'text-haze hover:text-ink'
+                  active ? 'text-ink underline decoration-orbit decoration-2 underline-offset-[10px]' : 'text-haze hover:text-ink'
                 }`}
               >
                 {link.label}
@@ -72,7 +72,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               aria-current={pathname === link.href ? 'page' : undefined}
-              className="py-3 text-2xl font-semibold text-ink aria-[current=page]:text-lilac"
+              className="py-3 text-2xl font-semibold text-ink aria-[current=page]:text-orbit"
             >
               {link.label}
             </Link>

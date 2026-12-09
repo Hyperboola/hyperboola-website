@@ -28,12 +28,12 @@
   }
 
   ::selection {
-    background: rgba(208, 188, 255, 0.35);
+    background: rgba(108, 211, 255, 0.35);
     color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid #d0bcff;
+    outline: 2px solid #6cd3ff;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -43,10 +43,10 @@
   /* Text link: underlined, the underline brightens on hover. */
   .link {
     @apply text-ink underline decoration-1 underline-offset-4 transition-colors;
-    text-decoration-color: rgba(208, 188, 255, 0.45);
+    text-decoration-color: rgba(108, 211, 255, 0.45);
   }
   .link:hover {
-    text-decoration-color: #d0bcff;
+    text-decoration-color: #6cd3ff;
   }
 
   /* Secondary button: outlined pill, same height as the App Store button. */
@@ -61,7 +61,7 @@
 @layer utilities {
   /* Kept for older pages; no gradients any more. */
   .text-gradient {
-    @apply text-lilac;
+    @apply text-orbit;
   }
   .glass {
     @apply bg-transparent border border-line;

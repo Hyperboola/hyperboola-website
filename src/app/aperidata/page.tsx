@@ -137,7 +137,7 @@ export default function AperidataPage() {
           <ol className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
             {steps.map((s, i) => (
               <li key={s.title} className="grid grid-cols-[2.5rem,1fr] gap-2 border-t border-line pt-5">
-                <span className="text-[19px] font-semibold tabular-nums text-lilac">{i + 1}</span>
+                <span className="text-[19px] font-semibold tabular-nums text-orbit">{i + 1}</span>
                 <div>
                   <h3 className="text-[19px] font-semibold">{s.title}</h3>
                   <p className="mt-1.5 text-[16px] text-haze">{s.text}</p>

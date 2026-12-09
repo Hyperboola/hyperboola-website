@@ -1,15 +1,15 @@
 /** @type {import('tailwindcss').Config} */
 
-// Palette taken from OOrbit itself: the game's black space, the lilac of the
+// Palette taken from OOrbit itself: the game's black space, the cyan of the
 // PLAY button and the amber of the star counter.
 const palette = {
   void: '#000000', // page background, same black as the game
-  ink: '#F5F3FF', // headings and primary text
-  haze: '#A8A3BD', // body text
-  dim: '#7D7990', // captions, secondary details
-  line: '#26242F', // hairlines and orbit rings
-  lilac: '#D0BCFF', // primary action (OOrbit PLAY button)
-  'lilac-ink': '#21183F', // text on lilac
+  ink: '#F3F7FF', // headings and primary text
+  haze: '#A3ABC2', // body text
+  dim: '#787F96', // captions, secondary details
+  line: '#1F2538', // hairlines and orbit rings
+  orbit: '#6CD3FF', // primary action (OOrbit PLAY button, middle of its cyan-blue fade)
+  'orbit-ink': '#0D0F26', // text on orbit, same navy as the PLAY label
   star: '#FFC107', // star counts
 }
 
@@ -22,16 +22,16 @@ module.exports = {
         // Legacy names still used by the privacy and terms pages.
         neo: {
           black: palette.void,
-          dark: '#0C0B10',
-          gray: '#16151C',
+          dark: '#0A0C16',
+          gray: '#131728',
           light: palette.line,
           muted: palette.dim,
         },
         accent: {
-          cyan: palette.lilac,
-          purple: palette.lilac,
-          pink: palette.lilac,
-          blue: palette.lilac,
+          cyan: palette.orbit,
+          purple: palette.orbit,
+          pink: palette.orbit,
+          blue: palette.orbit,
         },
       },
       fontFamily: {

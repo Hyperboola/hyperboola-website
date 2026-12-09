@@ -22,7 +22,7 @@ export default function AppStoreButton({ size = 'lg', label, className = '' }: A
       href={SITE.appStore}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center rounded-full bg-lilac text-lilac-ink font-semibold transition-[filter,transform] hover:brightness-105 active:scale-[0.98] ${
+      className={`inline-flex items-center justify-center rounded-full bg-orbit text-orbit-ink font-semibold transition-[filter,transform] hover:brightness-105 active:scale-[0.98] ${
         isLarge ? 'h-14 gap-2.5 px-7 text-[17px]' : 'h-10 gap-2 px-4 text-[15px]'
       } ${className}`}
     >

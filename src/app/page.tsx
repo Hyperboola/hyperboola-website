@@ -15,20 +15,20 @@ export const metadata: Metadata = {
 
 const screens = [
   {
-    src: '/products/6.png',
-    alt: 'OOrbit missions screen: orbit 10 planets in a row, collect 10 stars in a row, collect 100 stars',
+    src: '/oorbit/screens/06-missions.webp',
+    alt: 'OOrbit missions screen: orbit 50 planets in a row, collect 10 stars in a row, collect 100 stars, orbit 1000 planets',
     title: 'Missions',
-    text: 'Goals like orbiting 10 planets in a row. Each one pays out stars when you finish it.',
+    text: 'Goals like orbiting 50 planets in a row. Each one pays out stars when you finish it.',
   },
   {
-    src: '/products/7.png',
+    src: '/oorbit/screens/07-shop.webp',
     alt: 'OOrbit shop: Shuttle, Satellite, Rocket, Vega and Spotnik ships with their star prices',
     title: 'Ships',
     text: '11 ships to unlock with your stars. Can’t pick one? Set it to random.',
   },
   {
-    src: '/products/9.png',
-    alt: 'OOrbit daily gift: claim 200 stars, or watch an ad to double them',
+    src: '/oorbit/screens/09-daily-gift.webp',
+    alt: 'OOrbit daily gift: claim 200 stars, or watch an ad to double them to 400',
     title: 'Daily gift',
     text: 'Free stars every day you open the game, and a streak that keeps count.',
   },
@@ -97,8 +97,8 @@ export default function Home() {
               <Image
                 src={s.src}
                 alt={s.alt}
-                width={1284}
-                height={2778}
+                width={1320}
+                height={2868}
                 sizes="(min-width: 1152px) 340px, (min-width: 640px) 30vw, 72vw"
                 className="h-auto w-full rounded-[28px] border border-line"
               />
