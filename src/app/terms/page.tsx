@@ -6,7 +6,7 @@ export default function Terms() {
   const lastUpdated = 'April 10, 2026'
   
   const companyName = 'Hyperboola'
-  const contactEmail = 'privacy@hyperboola.com'
+  const contactEmail = 'support@hyperboola.com'
   const websiteUrl = 'https://hyperboola.com'
 
   return (

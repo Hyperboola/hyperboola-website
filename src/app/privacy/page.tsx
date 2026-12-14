@@ -1,28 +1,47 @@
-'use client'
+import type { Metadata } from 'next'
+import { SITE } from '@/lib/site'
 
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description: 'What data the OOrbit app collects, why, and how to control it.',
+  alternates: { canonical: '/privacy' },
+}
+
+const lastUpdated = 'December 14, 2026'
+const contactEmail = SITE.email
+
+const h2 = 'font-semibold text-2xl tracking-[-0.02em] text-ink mb-4'
+const body = 'text-white/60 space-y-4'
+const strong = 'text-white/80'
+
+function Mail() {
+  return (
+    <a href={`mailto:${contactEmail}`} className="link">
+      {contactEmail}
+    </a>
+  )
+}
+
+function Ext({ href }: { href: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="link break-all">
+      {href}
+    </a>
+  )
+}
 
 export default function Privacy() {
-  const lastUpdated = 'March 17, 2026'
-  
-  const companyName = 'Hyperboola'
-  const contactEmail = 'privacy@hyperboola.com'
-  const websiteUrl = 'https://hyperboola.com'
-
   return (
     <>
       {/* Hero */}
       <section className="pt-10 md:pt-16 pb-12">
         <div className="max-w-3xl mx-auto px-5 sm:px-8">
-          
           <div className="mb-6">
             <h1 className="font-semibold text-[clamp(2.5rem,6vw,4rem)] leading-none tracking-[-0.03em]">
               Privacy Policy
             </h1>
           </div>
-          
-          <p className="text-dim">
-            Last updated: {lastUpdated}
-          </p>
+          <p className="text-dim">Last updated: {lastUpdated}</p>
         </div>
       </section>
 
@@ -30,177 +49,134 @@ export default function Privacy() {
       <section className="pb-28">
         <div className="max-w-3xl mx-auto px-5 sm:px-8">
           <div className="prose prose-invert prose-lg max-w-none">
-            
             {/* Intro */}
             <div className="glass rounded-2xl p-8 mb-8">
               <p className="text-white/70 leading-relaxed m-0">
-                This Privacy Policy describes how <strong>{companyName}</strong> collects, 
-                uses, and protects information from users of our applications and services. 
-                Your privacy is important to us and we are committed to protecting it.
+                This Privacy Policy explains what data the <strong>OOrbit</strong> app collects, why, and how you can
+                control it.
               </p>
             </div>
 
-            {/* Sections */}
             <div className="space-y-8">
-              
-              {/* 1. Information We Collect */}
+              {/* 1 */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
-                  1. Information We Collect
-                </h2>
-                <div className="text-white/60 space-y-4">
+                <h2 className={h2}>1. Who we are</h2>
+                <div className={body}>
                   <p>
-                    Our applications may collect the following types of information:
-                  </p>
-                  <ul className="list-disc list-inside space-y-2 ml-4">
-                    <li><strong className="text-white/80">Usage data:</strong> anonymous information about how you use the app (levels completed, play time, progress, etc.)</li>
-                    <li><strong className="text-white/80">Device identifiers:</strong> advertising ID (GAID/IDFA) for ad personalization</li>
-                    <li><strong className="text-white/80">Technical data:</strong> device type, operating system, app version, language, country</li>
-                    <li><strong className="text-white/80">Purchase data:</strong> information about in-app purchases made (processed by Google Play / Apple App Store)</li>
-                    <li><strong className="text-white/80">Advertising data:</strong> interactions with displayed ads</li>
-                  </ul>
-                  <p>
-                    <strong className="text-white/80">We do not collect</strong> personally identifiable information such as name, email, address, or phone number, 
-                    unless you voluntarily provide it to us (e.g. by contacting us via email).
+                    OOrbit is a mobile game developed by <strong className={strong}>Hyperboola</strong>. Contact:{' '}
+                    <Mail />
                   </p>
                 </div>
               </div>
 
-              {/* 2. How We Use Information */}
+              {/* 2 */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
-                  2. How We Use Information
-                </h2>
-                <div className="text-white/60 space-y-4">
-                  <p>We use the collected information to:</p>
-                  <ul className="list-disc list-inside space-y-2 ml-4">
-                    <li>Provide and improve our services and gaming experience</li>
-                    <li>Process and manage in-app purchases</li>
-                    <li>Display advertisements, including personalized ads</li>
-                    <li>Analyze app usage to improve features</li>
-                    <li>Fix bugs and technical issues</li>
-                    <li>Prevent fraud and abuse</li>
-                  </ul>
-                </div>
-              </div>
-
-              {/* 3. Advertising (AdMob) */}
-              <div className="border-b border-white/10 pb-8">
-                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
-                  3. Advertising
-                </h2>
-                <div className="text-white/60 space-y-4">
+                <h2 className={h2}>2. No account, no personal details</h2>
+                <div className={body}>
                   <p>
-                    Our app displays advertisements provided by <strong className="text-white/80">Google AdMob</strong>. 
-                    AdMob may collect and use data to show you relevant ads.
-                  </p>
-                  
-                  <h3 className="text-white/80 font-semibold text-lg mt-6 mb-2">Data collected by AdMob:</h3>
-                  <ul className="list-disc list-inside space-y-2 ml-4">
-                    <li>Device advertising identifier (GAID on Android, IDFA on iOS)</li>
-                    <li>IP address (to determine general location)</li>
-                    <li>Device and operating system information</li>
-                    <li>Ad interactions (impressions, clicks)</li>
-                  </ul>
-
-                  <h3 className="text-white/80 font-semibold text-lg mt-6 mb-2">How to opt out of personalized ads:</h3>
-                  <ul className="list-disc list-inside space-y-2 ml-4">
-                    <li><strong>Android:</strong> Settings → Google → Ads → Opt out of Ads Personalization</li>
-                    <li><strong>iOS:</strong> Settings → Privacy & Security → Apple Advertising → Turn off Personalized Ads</li>
-                  </ul>
-
-                  <p className="mt-4">
-                    For more information on how Google uses data:{' '}
-                    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" 
-                       className="link">Google Privacy Policy</a>
+                    OOrbit does not require an account and does not ask for your name, email or phone number. Your game
+                    progress (stars, ships, missions, records, settings) is stored only on your device. You can delete
+                    it anytime from Settings → &ldquo;Erase All Data&rdquo; in the game, or by uninstalling the app.
                   </p>
                 </div>
               </div>
 
-              {/* 4. In-App Purchases */}
+              {/* 3 */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
-                  4. In-App Purchases
-                </h2>
-                <div className="text-white/60 space-y-4">
+                <h2 className={h2}>3. Analytics (Google Firebase Analytics)</h2>
+                <div className={body}>
                   <p>
-                    Our app offers optional in-app purchases. All purchases are processed through 
-                    <strong className="text-white/80"> Google Play Store</strong> (Android) or <strong className="text-white/80">Apple App Store</strong> (iOS).
-                  </p>
-                  
-                  <h3 className="text-white/80 font-semibold text-lg mt-6 mb-2">Important information:</h3>
-                  <ul className="list-disc list-inside space-y-2 ml-4">
-                    <li><strong className="text-white/80">We do not collect payment data:</strong> all transactions are securely handled by Google/Apple</li>
-                    <li><strong className="text-white/80">Data we receive:</strong> we only receive purchase confirmation and transaction ID, not card details or payment method information</li>
-                    <li><strong className="text-white/80">Refunds:</strong> refund requests must be made through Google Play Store or Apple App Store</li>
-                  </ul>
-
-                  <p className="mt-4">
-                    For information about purchases and refunds:{' '}
-                    <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer" 
-                       className="link">Google Play Support</a>
-                    {' | '}
-                    <a href="https://support.apple.com/en-us/HT204084" target="_blank" rel="noopener noreferrer" 
-                       className="link">Apple Support</a>
+                    We use Firebase Analytics to understand how the game is played and to improve it. It collects usage
+                    events (for example: run results and score, revives, rewards claimed, ships unlocked, in-app
+                    purchase views and purchases), an app instance identifier and basic device information (model, OS
+                    version, country). Analytics data is not used for advertising.
                   </p>
                 </div>
               </div>
 
-              {/* 5. Third-Party Services */}
+              {/* 4 */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
-                  5. Third-Party Services
-                </h2>
-                <div className="text-white/60 space-y-4">
+                <h2 className={h2}>4. Advertising (Google AdMob)</h2>
+                <div className={body}>
                   <p>
-                    Our app uses the following third-party services, each with its own privacy policy:
+                    OOrbit is free and shows ads through Google AdMob. AdMob may collect device identifiers (such as the
+                    advertising ID / IDFA) and usage data to show and measure ads. Users in the EEA, UK and Switzerland
+                    are asked for consent through Google&apos;s consent form. On iOS, the advertising identifier is used
+                    only if you allow tracking in the App Tracking Transparency prompt.
                   </p>
-                  <ul className="list-none space-y-3 mt-4">
-                    <li className="flex items-start gap-3">
-                      <span className="text-accent-cyan">•</span>
-                      <div>
-                        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" 
-                           className="text-white/80 hover:text-accent-cyan font-medium">Google Play Services</a>
-                        <p className="text-sm mt-1">Core services for Android apps</p>
-                      </div>
+                </div>
+              </div>
+
+              {/* 5 */}
+              <div className="border-b border-white/10 pb-8">
+                <h2 className={h2}>5. Ad campaign measurement (Meta App Events)</h2>
+                <div className={body}>
+                  <p>
+                    We use Meta&apos;s App Events SDK to measure the effectiveness of our ads on Facebook and Instagram.
+                    It is activated only after your consent (tracking allowed on iOS and, where required, consent given
+                    in the consent form). When active, it sends to Meta: app installs and launches, completion of the
+                    first run, new records, ships unlocked with in-game stars, and the purchase of &ldquo;Remove
+                    Ads&rdquo; (price and currency), together with the advertising identifier. Meta&apos;s automatic
+                    collection of additional metadata is disabled.
+                  </p>
+                </div>
+              </div>
+
+              {/* 6 */}
+              <div className="border-b border-white/10 pb-8">
+                <h2 className={h2}>6. In-app purchases</h2>
+                <div className={body}>
+                  <p>
+                    Purchases are processed by Apple (App Store) or Google (Google Play). We never receive your payment
+                    details.
+                  </p>
+                </div>
+              </div>
+
+              {/* 7 */}
+              <div className="border-b border-white/10 pb-8">
+                <h2 className={h2}>7. Your choices</h2>
+                <div className={body}>
+                  <ul className="list-disc list-inside space-y-2 ml-4">
+                    <li>
+                      <strong className={strong}>iOS:</strong> you can allow or deny tracking anytime in Settings →
+                      Privacy &amp; Security → Tracking.
                     </li>
-                    <li className="flex items-start gap-3">
-                      <span className="text-accent-cyan">•</span>
-                      <div>
-                        <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer"
-                           className="text-white/80 hover:text-accent-cyan font-medium">Google AdMob</a>
-                        <p className="text-sm mt-1">Advertising platform for monetization</p>
-                      </div>
+                    <li>
+                      <strong className={strong}>Android:</strong> you can reset or delete your advertising ID in your
+                      device settings.
                     </li>
-                    <li className="flex items-start gap-3">
-                      <span className="text-accent-cyan">•</span>
-                      <div>
-                        <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer"
-                           className="text-white/80 hover:text-accent-cyan font-medium">Firebase Analytics</a>
-                        <p className="text-sm mt-1">Anonymous app usage analytics</p>
-                      </div>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="text-accent-cyan">•</span>
-                      <div>
-                        <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener noreferrer"
-                           className="text-white/80 hover:text-accent-cyan font-medium">Google Play Billing</a>
-                        <p className="text-sm mt-1">Payment system for in-app purchases</p>
-                      </div>
+                    <li>
+                      You can withdraw consent, or ask us to delete data related to you, by writing to <Mail />.
                     </li>
                   </ul>
                 </div>
               </div>
 
-              {/* 6. Children's Privacy */}
+              {/* 8 */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
-                  6. Children&apos;s Privacy
-                </h2>
-                <div className="text-white/60 space-y-4">
-                  <p>
-                    We are committed to protecting children&apos;s privacy. Our applications:
-                  </p>
+                <h2 className={h2}>8. Third-party privacy policies</h2>
+                <div className={body}>
+                  <ul className="list-disc list-inside space-y-2 ml-4">
+                    <li>
+                      <strong className={strong}>Google (Firebase, AdMob):</strong>{' '}
+                      <Ext href="https://policies.google.com/privacy" />
+                    </li>
+                    <li>
+                      <strong className={strong}>Meta:</strong> <Ext href="https://www.facebook.com/privacy/policy" />
+                    </li>
+                    <li>
+                      <strong className={strong}>Apple:</strong> <Ext href="https://www.apple.com/legal/privacy/" />
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* 9 – unchanged from the previous version */}
+              <div className="border-b border-white/10 pb-8">
+                <h2 className={h2}>9. Children&apos;s Privacy</h2>
+                <div className={body}>
+                  <p>We are committed to protecting children&apos;s privacy. Our applications:</p>
                   <ul className="list-disc list-inside space-y-2 ml-4">
                     <li>Do not knowingly collect personal data from children under the age of 13</li>
                     <li>Do not contain content inappropriate for minors</li>
@@ -208,128 +184,24 @@ export default function Privacy() {
                     <li>Require Google Play / Apple ID account authentication for in-app purchases</li>
                   </ul>
                   <p>
-                    <strong className="text-white/80">For parents:</strong> we recommend enabling parental controls 
-                    on the device and supervising in-app purchases. You can configure authentication for every purchase 
-                    in your Google Play / App Store settings.
+                    <strong className={strong}>For parents:</strong> we recommend enabling parental controls on the
+                    device and supervising in-app purchases. You can configure authentication for every purchase in your
+                    Google Play / App Store settings.
                   </p>
                   <p>
-                    If you are a parent and believe your child has provided us with personal information, 
-                    please contact us and we will promptly delete it.
+                    If you are a parent and believe your child has provided us with personal information, please contact
+                    us and we will promptly delete it.
                   </p>
                 </div>
               </div>
 
-              {/* 7. Data Retention */}
-              <div className="border-b border-white/10 pb-8">
-                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
-                  7. Data Retention
-                </h2>
-                <div className="text-white/60 space-y-4">
-                  <p>
-                    We retain collected data for as long as necessary to provide our services:
-                  </p>
-                  <ul className="list-disc list-inside space-y-2 ml-4">
-                    <li>Analytics data is retained in aggregated, anonymous form</li>
-                    <li>Purchase data is retained for legal and tax obligations</li>
-                    <li>You can request deletion of your data by contacting us</li>
-                  </ul>
-                </div>
-              </div>
-
-              {/* 8. Data Security */}
-              <div className="border-b border-white/10 pb-8">
-                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
-                  8. Data Security
-                </h2>
-                <div className="text-white/60 space-y-4">
-                  <p>
-                    We implement technical and organizational security measures to protect information:
-                  </p>
-                  <ul className="list-disc list-inside space-y-2 ml-4">
-                    <li>Encrypted communications (HTTPS/TLS)</li>
-                    <li>Data access restricted to authorized personnel only</li>
-                    <li>Use of secure, certified cloud services</li>
-                  </ul>
-                  <p>
-                    However, no method of transmission over the Internet is 100% secure. 
-                    In the event of a data breach, we will notify you promptly.
-                  </p>
-                </div>
-              </div>
-
-              {/* 9. Your Rights */}
-              <div className="border-b border-white/10 pb-8">
-                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
-                  9. Your Rights
-                </h2>
-                <div className="text-white/60 space-y-4">
-                  <p>In accordance with GDPR and other privacy regulations, you have the right to:</p>
-                  <ul className="list-disc list-inside space-y-2 ml-4">
-                    <li><strong className="text-white/80">Access:</strong> request information about the data we collect about you</li>
-                    <li><strong className="text-white/80">Rectification:</strong> correct inaccurate data</li>
-                    <li><strong className="text-white/80">Erasure:</strong> request deletion of your data</li>
-                    <li><strong className="text-white/80">Objection:</strong> object to the processing of your data</li>
-                    <li><strong className="text-white/80">Portability:</strong> receive your data in a readable format</li>
-                    <li><strong className="text-white/80">Withdrawal:</strong> withdraw your consent at any time</li>
-                  </ul>
-                  <p>
-                    To exercise these rights, please contact us at the email address listed below.
-                  </p>
-                </div>
-              </div>
-
-              {/* 10. Changes */}
-              <div className="border-b border-white/10 pb-8">
-                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
-                  10. Changes to This Privacy Policy
-                </h2>
-                <div className="text-white/60 space-y-4">
-                  <p>
-                    We may update this Privacy Policy periodically to reflect changes in our practices 
-                    or for other operational, legal, or regulatory reasons.
-                  </p>
-                  <p>
-                    We encourage you to review this page regularly. In case of significant changes, 
-                    we may notify you through an in-app notice. Changes are effective from the date of publication.
-                  </p>
-                </div>
-              </div>
-
-              {/* 11. Contact Us */}
+              {/* 10 */}
               <div className="pb-8">
-                <h2 className="font-semibold text-2xl tracking-[-0.02em] text-ink mb-4">
-                  11. Contact Us
-                </h2>
-                <div className="text-white/60 space-y-4">
-                  <p>
-                    For questions, requests, or complaints regarding privacy and the processing of your data, please contact us:
-                  </p>
-                  <div className="glass rounded-xl p-6 mt-4">
-                    <ul className="list-none space-y-3">
-                      <li>
-                        <strong className="text-white/80">Data Controller:</strong>{' '}
-                        <span>{companyName}</span>
-                      </li>
-                      <li>
-                        <strong className="text-white/80">Email:</strong>{' '}
-                        <a href={`mailto:${contactEmail}`} className="link">
-                          {contactEmail}
-                        </a>
-                      </li>
-                      <li>
-                        <strong className="text-white/80">Website:</strong>{' '}
-                        <a href={websiteUrl} className="link">
-                          {websiteUrl}
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                  <p className="mt-4 text-sm">
-                    We are committed to responding to all requests within 30 days.
-                  </p>
+                <h2 className={h2}>10. Changes</h2>
+                <div className={body}>
+                  <p>We may update this policy; the latest version is always on this page.</p>
                 </div>
               </div>
-
             </div>
           </div>
         </div>
