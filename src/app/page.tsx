@@ -115,41 +115,6 @@ export default function Home() {
         </p>
       </section>
 
-      {/* Aperidata */}
-      <section className="border-t border-line">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-24 sm:px-8 md:grid-cols-[minmax(0,5fr),minmax(0,7fr)] md:items-center md:gap-16 md:py-32">
-          <div>
-            <div className="flex items-center gap-4">
-              <Image src="/aperidata/logo.png" alt="" width={48} height={48} className="rounded-xl" />
-              <h2 className="text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-none tracking-[-0.03em]">
-                Aperidata
-              </h2>
-            </div>
-            <p className="mt-6 max-w-[40ch] text-[19px] text-haze">
-              The other project. Every day it picks one official ISTAT statistic, checks it, and turns it into an
-              Instagram carousel and a short video. Every number is computed from the data, and each post is reviewed
-              by hand before it goes out.
-            </p>
-            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[17px]">
-              <Link href="/aperidata" className="link">
-                How it works
-              </Link>
-              <a href={SITE.aperidataInstagram} target="_blank" rel="noopener noreferrer" className="link">
-                @aperidata on Instagram
-              </a>
-            </p>
-          </div>
-          <Image
-            src="/aperidata/esempio-serie.jpg"
-            alt="Three slides of an Aperidata post about Italian inflation: cover, chart and closing slide"
-            width={1640}
-            height={675}
-            sizes="(min-width: 1152px) 640px, (min-width: 768px) 55vw, 100vw"
-            className="h-auto w-full rounded-2xl"
-          />
-        </div>
-      </section>
-
       {/* The name */}
       <section className="border-t border-line">
         <div className="mx-auto grid max-w-6xl items-start gap-8 px-5 py-24 sm:px-8 md:grid-cols-[220px,minmax(0,1fr)] md:gap-16 md:py-28">

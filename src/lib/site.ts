@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'Hyperboola',
   owner: 'Michele Tarantino',
-  email: 'tarantinomichele2001@gmail.com',
+  email: 'support@hyperboola.com',
   linkedin: 'https://www.linkedin.com/in/michele-tarantino-b588a11b4/',
   github: 'https://github.com/Hyperboola',
   aperidataRepo: 'https://github.com/Hyperboola/aperidata',
