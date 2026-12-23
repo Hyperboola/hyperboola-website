@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
 }
 
-const lastUpdated = 'December 14, 2026'
+const lastUpdated = 'December 23, 2026'
 const contactEmail = SITE.email
 
 const h2 = 'font-semibold text-2xl tracking-[-0.02em] text-ink mb-4'
@@ -75,8 +75,11 @@ export default function Privacy() {
                 <div className={body}>
                   <p>
                     OOrbit does not require an account and does not ask for your name, email or phone number. Your game
-                    progress (stars, ships, missions, records, settings) is stored only on your device. You can delete
-                    it anytime from Settings → &ldquo;Erase All Data&rdquo; in the game, or by uninstalling the app.
+                    progress (stars, ships, missions, records, settings) is stored on your device. On iPhone, a copy is
+                    also saved in your own iCloud account, if iCloud is on, so you can restore it after reinstalling the
+                    game or changing phone. That copy is handled by Apple: we cannot see it. You can delete your
+                    progress, including the iCloud copy, anytime from Settings → &ldquo;Erase All Data&rdquo; in the
+                    game. Uninstalling the app removes the data on the device, but not the iCloud copy.
                   </p>
                 </div>
               </div>
@@ -109,15 +112,19 @@ export default function Privacy() {
 
               {/* 5 */}
               <div className="border-b border-white/10 pb-8">
-                <h2 className={h2}>5. Ad campaign measurement (Meta App Events)</h2>
+                <h2 className={h2}>5. Ad campaign measurement (Meta and TikTok)</h2>
                 <div className={body}>
                   <p>
-                    We use Meta&apos;s App Events SDK to measure the effectiveness of our ads on Facebook and Instagram.
-                    It is activated only after your consent (tracking allowed on iOS and, where required, consent given
-                    in the consent form). When active, it sends to Meta: app installs and launches, completion of the
-                    first run, new records, ships unlocked with in-game stars, and the purchase of &ldquo;Remove
-                    Ads&rdquo; (price and currency), together with the advertising identifier. Meta&apos;s automatic
-                    collection of additional metadata is disabled.
+                    We use Meta&apos;s App Events SDK and the TikTok Events SDK to measure the effectiveness of our ads on
+                    Facebook, Instagram and TikTok. They are activated only after your consent (tracking allowed on iOS
+                    and, where required, consent given in the consent form).
+                  </p>
+                  <p>
+                    When active, they send to Meta and TikTok: app installs and launches, completion of the first run,
+                    new records, ships unlocked with in-game stars, and the purchase of &ldquo;Remove Ads&rdquo; (price
+                    and currency), together with the advertising identifier and basic device information. The TikTok
+                    SDK also measures whether you come back to the game in the days after installing it. Meta&apos;s
+                    automatic collection of additional metadata is disabled.
                   </p>
                 </div>
               </div>
@@ -147,7 +154,11 @@ export default function Privacy() {
                       device settings.
                     </li>
                     <li>
-                      You can withdraw consent, or ask us to delete data related to you, by writing to <Mail />.
+                      Where a consent form is required (for example in the EEA, UK and Switzerland), you can change your
+                      ad consent anytime in the game, from Settings → &ldquo;Privacy choices&rdquo;.
+                    </li>
+                    <li>
+                      You can also withdraw consent, or ask us to delete data related to you, by writing to <Mail />.
                     </li>
                   </ul>
                 </div>
@@ -164,6 +175,9 @@ export default function Privacy() {
                     </li>
                     <li>
                       <strong className={strong}>Meta:</strong> <Ext href="https://www.facebook.com/privacy/policy" />
+                    </li>
+                    <li>
+                      <strong className={strong}>TikTok:</strong> <Ext href="https://www.tiktok.com/legal/privacy-policy" />
                     </li>
                     <li>
                       <strong className={strong}>Apple:</strong> <Ext href="https://www.apple.com/legal/privacy/" />
