@@ -41,23 +41,23 @@ const screenshots = [
 
 const ships = [
   { name: 'Shuttle', price: null, src: '/oorbit/ship-shuttle.webp', w: 188, h: 240 },
-  { name: 'Satellite', price: '1,000', src: '/oorbit/ship-satellite.webp', w: 198, h: 174 },
-  { name: 'Rocket', price: '2,500', src: '/oorbit/ship-rocket.webp', w: 133, h: 240 },
-  { name: 'Vega', price: '5,000', src: '/oorbit/ship-vega.webp', w: 202, h: 240 },
-  { name: 'Spotnik', price: '10,000', src: '/oorbit/ship-spotnik.webp', w: 123, h: 240 },
-  { name: 'Atlas', price: '25,000', src: '/oorbit/ship-atlas.webp', w: 113, h: 240 },
-  { name: 'Space Explorer', price: '50,000', src: '/oorbit/ship-space-explorer.webp', w: 95, h: 240 },
-  { name: 'Inter Stellar', price: '75,000', src: '/oorbit/ship-inter-stellar.webp', w: 135, h: 214 },
-  { name: 'Optimus', price: '100,000', src: '/oorbit/ship-optimus.webp', w: 111, h: 240 },
-  { name: 'Falcon', price: '250,000', src: '/oorbit/ship-falcon.webp', w: 165, h: 240 },
-  { name: 'No Space-Time', price: '1,000,000', src: '/oorbit/ship-no-space-time.webp', w: 229, h: 121 },
+  { name: 'Satellite', price: '250', src: '/oorbit/ship-satellite.webp', w: 198, h: 174 },
+  { name: 'Rocket', price: '600', src: '/oorbit/ship-rocket.webp', w: 133, h: 240 },
+  { name: 'Vega', price: '1,200', src: '/oorbit/ship-vega.webp', w: 202, h: 240 },
+  { name: 'Spotnik', price: '2,500', src: '/oorbit/ship-spotnik.webp', w: 123, h: 240 },
+  { name: 'Atlas', price: '4,000', src: '/oorbit/ship-atlas.webp', w: 113, h: 240 },
+  { name: 'Space Explorer', price: '6,500', src: '/oorbit/ship-space-explorer.webp', w: 95, h: 240 },
+  { name: 'Inter Stellar', price: '10,000', src: '/oorbit/ship-inter-stellar.webp', w: 135, h: 214 },
+  { name: 'Optimus', price: '15,000', src: '/oorbit/ship-optimus.webp', w: 111, h: 240 },
+  { name: 'Falcon', price: '25,000', src: '/oorbit/ship-falcon.webp', w: 165, h: 240 },
+  { name: 'No Space-Time', price: '50,000', src: '/oorbit/ship-no-space-time.webp', w: 229, h: 121 },
 ]
 
 const details: [string, React.ReactNode][] = [
   ['Price', 'Free, with ads. A one-time purchase of €4.99 removes them.'],
   ['Devices', 'iPhone, iOS 15.6 or later.'],
   ['Internet', 'Not needed. OOrbit plays offline.'],
-  ['Language', 'English.'],
+  ['Languages', 'English, Italian, Spanish, French, German, Portuguese, Japanese, Korean and Chinese (Simplified).'],
   ['Age rating', '4+'],
   ['Made by', 'Michele Tarantino at Hyperboola, in Flutter.'],
 ]
@@ -144,8 +144,8 @@ export default function OOrbitPage() {
       <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8 md:pb-32">
         <h2 className="text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em]">Ships</h2>
         <p className="mt-4 max-w-measure text-[19px] text-haze">
-          You start with the Shuttle. Stars unlock the other ten, from the Satellite at 1,000 to the No Space-Time
-          at a million, and there’s a random mode if you can’t choose.
+          You start with the Shuttle. Stars unlock the other ten, from the Satellite at 250 to the No Space-Time
+          at 50,000, and there’s a random mode if you can’t choose.
         </p>
         <ul className="mt-12 grid grid-cols-3 gap-x-6 gap-y-10 sm:grid-cols-4 lg:grid-cols-6">
           {ships.map((ship) => (
